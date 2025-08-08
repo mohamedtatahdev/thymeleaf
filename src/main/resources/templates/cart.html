@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Votre panier</title>
+</head>
+<body>
+<h1>Mon panier</h1>
+<div th:if="${#lists.isEmpty(cartProducts)}">
+    Le panier est vide.
+</div>
+<table th:if="${not #lists.isEmpty(cartProducts)}">
+    <tr>
+        <th>Nom</th><th>Prix</th><th>Action</th>
+    </tr>
+    <tr th:each="prod : ${cartProducts}">
+        <td th:text="${prod.name}"></td>
+        <td th:text="${prod.price}"></td>
+        <td>
+            <form th:action="@{/cart/remove}" method="post">
+                <input type="hidden" name="productId" th:value="${prod.id}" />
+                <button type="submit">Retirer</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<div>
+    Total : <span th:text="${totalPrice}"></span> €
+</div>
+<form th:action="@{/cart/checkout}" method="post" th:if="${not #lists.isEmpty(cartProducts)}">
+    <button type="submit">Valider le panier</button>
+</form>
+<div th:if="${param.checkoutSuccess}">
+    <p>Commande validée ! Merci.</p>
+</div>
+<a href="/products">Retour aux produits</a>
+</body>
+</html>
